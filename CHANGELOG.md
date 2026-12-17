@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-17
+
+### Fixed
+
+- On the PyPI page the demo GIF did not load and the links to the license and the docs were broken, because the README used paths inside the repository and PyPI cannot resolve them. They are full GitHub addresses now. The tool itself is unchanged.
+
 ## [0.1.1] - 2026-11-23
 
 ### Added

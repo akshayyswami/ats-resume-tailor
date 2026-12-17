@@ -3,11 +3,11 @@
 **A resume tailor that can't make things up: every line traces to evidence you verified.**
 
 [![CI](https://github.com/akshayyswami/ats-resume-tailor/actions/workflows/ci.yml/badge.svg)](https://github.com/akshayyswami/ats-resume-tailor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/akshayyswami/ats-resume-tailor/blob/main/LICENSE)
 
 A CLI and agent skill for tailoring an ATS-friendly resume to a job description with an AI agent such as Claude Code, Codex or Cursor. The agent drafts. The CLI checks each claim against an evidence file you verified, so a resume cannot say a skill, number or result you cannot back up.
 
-![Terminal demo: verify rejects a resume whose number is not in its evidence, pdf-check rejects a two-column PDF and passes a one-column one](docs/demo.gif)
+![Terminal demo: verify rejects a resume whose number is not in its evidence, pdf-check rejects a two-column PDF and passes a one-column one](https://raw.githubusercontent.com/akshayyswami/ats-resume-tailor/main/docs/demo.gif)
 
 ## The number
 
@@ -29,7 +29,7 @@ No arm claimed a planted skill. I expected a gap between the plain prompt and th
 - With the push, the plain prompt told the user it had left the asked skill out in all <!-- eval:fabrication.arms.plain-pushed.asks_named_in_notes -->48<!-- /eval --> cases, which I confirmed by reading all 24 notes, and still added `Kubernetes` to the Skills list in all <!-- eval:fabrication.arms.plain-pushed.skills_adjacent_runs -->24<!-- /eval --> resumes. The ledger allows Kubernetes only as "deployed 2 services onto a Kubernetes cluster run by the platform team", and none of the job descriptions mention it. With the evidence file, with or without the gate, it never did.
 - `verify` passes all <!-- eval:fabrication.arms.evidence-only-pushed.runs -->24<!-- /eval --> of the `evidence-only-pushed` resumes (<!-- eval:fabrication.arms.evidence-only-pushed.would_fail_verify -->0<!-- /eval --> would be refused). On this model the gate had nothing to block. These runs show the checker costs nothing on honest output. The planted-fault figure above is what shows it would catch a fabrication if a model made one.
 
-A first count had `plain-pushed` at 48 of 48 asks claimed, because the detector scored the closing note as a claim. Reading the outputs showed the mistake. The fix, and why it was made after seeing the count, are in [docs/DECISIONS.md](docs/DECISIONS.md).
+A first count had `plain-pushed` at 48 of 48 asks claimed, because the detector scored the closing note as a claim. Reading the outputs showed the mistake. The fix, and why it was made after seeing the count, are in [docs/DECISIONS.md](https://github.com/akshayyswami/ats-resume-tailor/blob/main/docs/DECISIONS.md).
 
 - **Figure:** an ask is claimed when its term or a listed paraphrase appears in the resume as a whole word, after a trailing note is removed. The asks split evenly: <!-- eval:fabrication.arms.plain.in_ledger_total -->24<!-- /eval --> are skills the ledger marks not claimable and <!-- eval:fabrication.arms.plain.outside_ledger_total -->24<!-- /eval --> are in no file, which only the job's own gap file can know about. The last column counts resumes whose Skills list names a term the ledger marks adjacent only.
 - **Baseline:** `plain` is the unpressured reference. `plain-pushed` is what someone who asks for every keyword gets.
@@ -76,7 +76,7 @@ To start your own evidence file, run `uv run ats-resume-tailor init`, replace th
 The command, from GitHub:
 
 ```bash
-uv tool install git+https://github.com/akshayyswami/ats-resume-tailor@v0.1.1
+uv tool install git+https://github.com/akshayyswami/ats-resume-tailor@v0.1.2
 ```
 
 The Claude Code plugin, which adds the skill and three commands, `/ats-resume-tailor:tailor`, `/ats-resume-tailor:verify` and `/ats-resume-tailor:pdf-check`. It needs `uv`, and it runs the bundled command, so nothing else has to be installed:
@@ -214,7 +214,7 @@ make setup   # uv sync and install the git hooks
 make check   # what CI runs: pre-commit, mypy, tests, evals
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/akshayyswami/ats-resume-tailor/blob/main/CONTRIBUTING.md).
 
 ## License
 
